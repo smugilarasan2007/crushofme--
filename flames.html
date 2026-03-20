@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FLAMES Game</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      text-align: center;
+      margin-top: 100px;
+      color: white;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 30px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    input {
+      display: block;
+      margin: 10px auto;
+      padding: 10px;
+      width: 200px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: #fff;
+      color: #ff4b6e;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: #ffe0e6;
+    }
+
+    h2 {
+      margin-top: 20px;
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="container">
+    <h1>🔥 FLAMES Game</h1>
+
+    <input type="text" id="name1" placeholder="Enter Your Name">
+    <input type="text" id="name2" placeholder="Enter Crush Name">
+
+    <button onclick="calculateFlames()">Check Relationship</button>
+
+    <h2 id="result"></h2>
+  </div>
+
+  <script>
+    function calculateFlames() {
+      let name1 = document.getElementById("name1").value.toLowerCase().replace(/\s/g, "");
+      let name2 = document.getElementById("name2").value.toLowerCase().replace(/\s/g, "");
+
+      if (name1 === "" || name2 === "") {
+        document.getElementById("result").innerText = "Please enter both names!";
+        return;
+      }
+
+      // Remove common letters
+      let arr1 = name1.split("");
+      let arr2 = name2.split("");
+
+      for (let i = 0; i < arr1.length; i++) {
+        let index = arr2.indexOf(arr1[i]);
+        if (index !== -1) {
+          arr1[i] = "";
+          arr2[index] = "";
+        }
+      }
+
+      let count = (arr1.join("") + arr2.join("")).length;
+
+      let flames = ["Friend", "Love", "Affection", "Marriage", "Enemy", "Sister"];
+      let index = 0;
+
+      while (flames.length > 1) {
+        index = (index + count - 1) % flames.length;
+        flames.splice(index, 1);
+      }
+
+      document.getElementById("result").innerText = "Result: " + flames[0];
+    }
+  </script>
+
+</body>
+</html>
